@@ -1,3 +1,28 @@
+// ================================
+// MOBILE NAVIGATION MENU
+// ================================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+const navLinks = document.querySelectorAll(".nav-menu a");
+
+menuToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+
+    const isOpen = navMenu.classList.contains("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+// Close menu after clicking a navigation link
+
+navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
 
 /* =================================
    ANAYA'S FUNNY LOVE QUIZ
@@ -285,3 +310,78 @@ const restartQuiz = () => {
 
 // Start Quiz
 showQuestion();
+
+
+
+// ================================
+// LOVE LETTER INTERACTION
+// ================================
+
+const openLetterBtn = document.getElementById("open-letter");
+const closeLetterBtn = document.getElementById("close-letter");
+const loveLetter = document.getElementById("love-letter-content");
+const letterEnvelope = document.querySelector(".letter-envelope");
+
+openLetterBtn.addEventListener("click", () => {
+    loveLetter.style.zIndex = "4";
+    loveLetter.style.visibility = "visible";
+    loveLetter.style.opacity = "1";
+
+    loveLetter.style.transform = "translate(-50%, -50%) scale(1)";
+    loveLetter.style.transition = "all 0.6s ease";
+
+    letterEnvelope.style.opacity = "0";
+    letterEnvelope.style.transform = "scale(0.8)";
+    letterEnvelope.style.transition = "all 0.5s ease";
+});
+
+closeLetterBtn.addEventListener("click", () => {
+    loveLetter.style.opacity = "0";
+    loveLetter.style.visibility = "hidden";
+    loveLetter.style.transform = "translate(-50%, -50%) scale(0.8)";
+
+    letterEnvelope.style.opacity = "1";
+    letterEnvelope.style.transform = "scale(1)";
+});
+
+
+
+
+// ================================
+// FINAL SURPRISE INTERACTION
+// ================================
+
+const surpriseButton = document.getElementById("surprise-button");
+const surpriseMessage = document.getElementById("surprise-message");
+
+surpriseButton.addEventListener("click", () => {
+    surpriseMessage.style.display = "block";
+
+    surpriseButton.textContent = "Surprise Revealed! 💖";
+
+    surpriseButton.disabled = true;
+
+    surpriseButton.style.opacity = "0.7";
+    surpriseButton.style.cursor = "default";
+
+    surpriseMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+
+
+// ================================
+// HERO BUTTON NAVIGATION
+// ================================
+
+const startAdventureBtn = document.getElementById("start-adventure");
+const quizSection = document.getElementById("quiz");
+
+startAdventureBtn.addEventListener("click", () => {
+    quizSection.scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
