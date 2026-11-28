@@ -385,3 +385,41 @@ startAdventureBtn.addEventListener("click", () => {
     });
 });
 
+
+// Music Player
+const backgroundMusic = document.getElementById("background-music");
+const musicToggle = document.getElementById("music-toggle");
+const musicMute = document.getElementById("music-mute");
+const musicVolume = document.getElementById("music-volume");
+
+// Initial volume
+backgroundMusic.volume = 0.5;
+
+// Play and Pause
+musicToggle.addEventListener("click", () => {
+    if (backgroundMusic.paused) {
+        backgroundMusic.play();
+        musicToggle.textContent = "Ⅱ";
+    } else {
+        backgroundMusic.pause();
+        musicToggle.textContent = "▶";
+    }
+});
+
+// Volume Control
+musicVolume.addEventListener("input", () => {
+    backgroundMusic.volume = musicVolume.value;
+
+    if (backgroundMusic.volume === 0) {
+        musicMute.textContent = "🔇";
+    } else {
+        musicMute.textContent = "🔊";
+    }
+});
+
+// Mute and Unmute
+musicMute.addEventListener("click", () => {
+    backgroundMusic.muted = !backgroundMusic.muted;
+
+    musicMute.textContent = backgroundMusic.muted ? "🔇" : "🔊";
+});
